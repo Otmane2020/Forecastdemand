@@ -1,0 +1,360 @@
+/* ═══════════════════════════════════════════════════════
+   ForecastIQ Pro — Blue Luxury SaaS Corporate Theme
+═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ── Root Variables ── */
+:root {
+  --primary: #0066FF;
+  --primary-light: #3388FF;
+  --primary-dark: #003399;
+  --accent: #00AAFF;
+  --bg-dark: #000B1E;
+  --bg-card: #0A1628;
+  --bg-card2: #0D1F38;
+  --border: rgba(0,102,255,0.25);
+  --text-primary: #E8F0FF;
+  --text-secondary: #7B9EC8;
+  --success: #00D4AA;
+  --warning: #FFB347;
+  --danger: #FF4757;
+  --gradient: linear-gradient(135deg, #003399 0%, #0066FF 50%, #00AAFF 100%);
+}
+
+/* ── Global ── */
+html, body, [class*="css"], .stApp {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  background-color: var(--bg-dark) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ── Hide Streamlit Defaults ── */
+#MainMenu, footer, .stDeployButton { display: none !important; }
+.stApp > header { background: transparent !important; }
+
+/* ── Sidebar ── */
+[data-testid="stSidebar"] {
+  background: var(--bg-card) !important;
+  border-right: 1px solid var(--border) !important;
+  padding-top: 0 !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+  background: var(--bg-card) !important;
+}
+
+/* Sidebar brand header */
+.sidebar-brand {
+  background: var(--gradient);
+  padding: 20px 16px;
+  margin-bottom: 24px;
+  border-radius: 0 0 12px 12px;
+}
+.sidebar-brand h1 {
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  color: white !important;
+  margin: 0 !important;
+  letter-spacing: -0.5px;
+}
+.sidebar-brand p {
+  font-size: 11px !important;
+  color: rgba(255,255,255,0.7) !important;
+  margin: 2px 0 0 0 !important;
+}
+
+/* Sidebar nav items */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  border-radius: 10px;
+  margin: 3px 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+.nav-item:hover {
+  background: rgba(0,102,255,0.12);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+.nav-item.active {
+  background: rgba(0,102,255,0.20);
+  color: var(--primary-light);
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ── Main Content ── */
+.main .block-container {
+  padding: 24px 32px !important;
+  max-width: 1400px !important;
+}
+
+/* ── Page Header ── */
+.page-header {
+  padding: 24px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  margin-bottom: 24px;
+  background-image: radial-gradient(ellipse at 80% 50%, rgba(0,102,255,0.08) 0%, transparent 70%);
+}
+.page-header h1 {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  color: white !important;
+  margin: 0 0 4px 0 !important;
+  background: linear-gradient(135deg, #fff 0%, #7BBAFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.page-header p {
+  color: var(--text-secondary) !important;
+  font-size: 13px !important;
+  margin: 0 !important;
+}
+
+/* ── KPI Cards ── */
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px 20px 16px;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--gradient);
+}
+.kpi-card:hover {
+  border-color: rgba(0,102,255,0.5);
+  box-shadow: 0 4px 24px rgba(0,102,255,0.15);
+  transform: translateY(-2px);
+}
+.kpi-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.kpi-value {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.kpi-delta {
+  font-size: 12px;
+  font-weight: 500;
+}
+.kpi-delta.positive { color: var(--success); }
+.kpi-delta.negative { color: var(--danger); }
+.kpi-delta.neutral { color: var(--text-secondary); }
+.kpi-icon {
+  position: absolute;
+  top: 16px; right: 16px;
+  font-size: 24px;
+  opacity: 0.3;
+}
+
+/* ── Chart Cards ── */
+.chart-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.chart-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+.chart-subtitle {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+/* ── Tables ── */
+[data-testid="stDataFrame"] {
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+/* ── Buttons ── */
+.stButton > button {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%) !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  padding: 8px 20px !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 4px 16px rgba(0,102,255,0.3) !important;
+}
+.stButton > button:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 8px 24px rgba(0,102,255,0.4) !important;
+}
+.stButton > button:active {
+  transform: translateY(0) !important;
+}
+
+/* ── Inputs & Selects ── */
+.stSelectbox > div > div,
+.stMultiselect > div > div,
+.stTextInput > div > div > input,
+.stNumberInput > div > div > input {
+  background: var(--bg-card2) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  color: var(--text-primary) !important;
+}
+
+.stSlider > div { color: var(--text-primary) !important; }
+.stSlider [data-baseweb="slider"] > div:last-child { background: var(--primary) !important; }
+
+/* ── Metrics override ── */
+[data-testid="metric-container"] {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+[data-testid="metric-container"] [data-testid="stMetricValue"] {
+  color: white !important;
+  font-weight: 700 !important;
+}
+
+/* ── Alert boxes ── */
+.alert-success {
+  background: rgba(0,212,170,0.1);
+  border: 1px solid rgba(0,212,170,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--success);
+  font-size: 13px;
+}
+.alert-warning {
+  background: rgba(255,179,71,0.1);
+  border: 1px solid rgba(255,179,71,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--warning);
+  font-size: 13px;
+}
+.alert-danger {
+  background: rgba(255,71,87,0.1);
+  border: 1px solid rgba(255,71,87,0.3);
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: var(--danger);
+  font-size: 13px;
+}
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-primary { background: rgba(0,102,255,0.2); color: #5599FF; }
+.badge-success { background: rgba(0,212,170,0.2); color: #00D4AA; }
+.badge-warning { background: rgba(255,179,71,0.2); color: #FFB347; }
+.badge-danger { background: rgba(255,71,87,0.2); color: #FF4757; }
+
+/* ── Tabs ── */
+.stTabs [data-baseweb="tab-list"] {
+  background: var(--bg-card) !important;
+  border-radius: 12px !important;
+  gap: 4px !important;
+  padding: 6px !important;
+  border: 1px solid var(--border) !important;
+}
+.stTabs [data-baseweb="tab"] {
+  color: var(--text-secondary) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  border-radius: 8px !important;
+  padding: 8px 16px !important;
+}
+.stTabs [aria-selected="true"] {
+  background: var(--primary) !important;
+  color: white !important;
+}
+
+/* ── Divider ── */
+hr {
+  border-color: var(--border) !important;
+  margin: 20px 0 !important;
+}
+
+/* ── Progress bar ── */
+.stProgress > div > div > div {
+  background: var(--gradient) !important;
+}
+
+/* ── Spinner ── */
+.stSpinner > div { border-top-color: var(--primary) !important; }
+
+/* ── Copilot FAB ── */
+div[data-testid="stButton"]:last-of-type > button {
+  border-radius: 50% !important;
+  width: 56px !important;
+  height: 56px !important;
+  font-size: 24px !important;
+  padding: 0 !important;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: var(--primary-dark); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* ── Model badge colors ── */
+.model-best {
+  background: linear-gradient(135deg, #003399 0%, #0066FF 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ── Tooltip ── */
+.tooltip {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ── Section divider ── */
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 20px 0;
+}
